@@ -13,8 +13,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Unpack source archive
-        run: cat .bootstrap/part-* | base64 -d | tar -xJf - -C .
+      - name: Verify and unpack source archive
+        run: |
+          cat .bootstrap/part-* | base64 -d > /tmp/src.tar.xz
+          echo "cd8112836724ed7b80b56cc4c510fe2e67d157072ae69f153463b2a7ad756922  /tmp/src.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/src.tar.xz -C .
 
       - name: Commit source
         run: |
